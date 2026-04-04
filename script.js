@@ -1,8 +1,8 @@
 function adicionarTarefa() {
   let input = document.getElementById("inputTarefa");
-  let texto = input.value;
+  let texto = input.value.trim();
 
- if (texto.trim() === "") return;
+if (texto === "") return;
 
   let lista = document.getElementById("lista");
 
@@ -74,6 +74,12 @@ function carregarTarefas() {
 }
 
 carregarTarefas();
+
+function limparTudo() {
+  let lista = document.getElementById("lista");
+  lista.innerHTML = "";
+  localStorage.removeItem("tarefas");
+}
 
 document.getElementById("inputTarefa")
   .addEventListener("keypress", function(e) {
