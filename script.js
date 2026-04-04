@@ -26,3 +26,17 @@ function adicionarTarefa() {
 
   input.value = "";
 }
+
+function salvarTarefas() {
+  let lista = document.getElementById("lista");
+  let tarefas = [];
+
+  lista.querySelectorAll("li").forEach(li => {
+    tarefas.push({
+      texto: li.firstChild.textContent,
+      concluida: li.classList.contains("concluida")
+    });
+  });
+
+  localStorage.setItem("tarefas", JSON.stringify(tarefas));
+}
